@@ -1,0 +1,12 @@
+// Copyright Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: MIT
+
+{
+    "cmake.sourceDirectory": "/workspace",
+    "python.defaultInterpreterPath": "/opt/venv/bin/python3",
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+}

@@ -1,0 +1,4 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+rocm-bindings-hip>10.0.0.0.1.1
