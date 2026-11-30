@@ -1,0 +1,43 @@
+// Copyright Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: MIT
+
+{
+	"name": "superasm-dev",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": "..",
+		// the environment variable SUPERASM_BASE_IMAGE replaces the base image ubuntu:24.04 of the Dockerfile
+		"args": { "BASE_IMAGE": "${localEnv:SUPERASM_BASE_IMAGE}" }
+	},
+	"workspaceFolder": "/workspace",
+  	"workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+	// https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html#accessing-gpus-in-containers
+	"runArgs": [
+		"--name=superasm-devcontainer", // give it a explicit name to be able to remove the container easier
+		"--device=/dev/kfd",
+		"--device=/dev/dri",
+		"--security-opt", "seccomp=unconfined",
+		"--group-add", "keep-groups",
+		"--ipc=host",
+		"--cap-add=SYS_PTRACE" // https://github.com/Microsoft/MIEngine/wiki/Troubleshoot-attaching-to-processes-using-GDB
+	],
+	"postCreateCommand": "/opt/venv/bin/python3 -m pip install -e \"${containerWorkspaceFolder}[rtc,test,dev,experimental,samples]\"",
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"python.defaultInterpreterPath": "/opt/venv/bin/python"
+			},
+			"extensions": [
+				"ms-vscode-remote.vscode-remote-extensionpack",
+				"ms-vscode.cpptools-extension-pack",
+				"ms-python.python",
+				"ms-python.debugpy",
+				"ms-vscode.live-server"
+			]
+		}
+	},
+	"forwardPorts": [8080],
+	"portsAttributes": {
+		"8080": { "label": "ROCm Super Assembler Kernel Viewer", "onAutoForward": "notify" }
+	}
+}

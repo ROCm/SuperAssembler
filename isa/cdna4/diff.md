@@ -1,0 +1,205 @@
+<!-- Copyright Advanced Micro Devices, Inc. -->
+<!-- SPDX-License-Identifier: MIT -->
+
++ENC_VOP3PX2
+        +v_mfma_scale_f32_32x32x64_f8f6f4
+        +v_mfma_scale_f32_16x16x128_f8f6f4
+ENC_DS:
+        -ds_gws_init
+        -ds_gws_barrier
+        -ds_gws_sema_br
+        -ds_gws_sema_v
+        -ds_gws_sema_p
+        -ds_gws_sema_release_all
+        +ds_read_b64_tr_b16
+        +ds_read_b96_tr_b6
+        +ds_read_b64_tr_b8
+        +ds_read_b128_tr_b6
+        +ds_read_b64_tr_b4
+ENC_FLAT_GLBL:
+        +global_load_lds_dwordx4
+        +global_load_lds_dwordx3
+ENC_MUBUF:
+        +buffer_atomic_pk_add_bf16
+SOP1_INST_LITERAL:
+        -s_rfe_b64
+        -s_movrels_b32
+        -s_movrels_b64
+SOP2_INST_LITERAL:
+        -s_rfe_restore_b64
+ENC_VOP1:
+        +v_prng_b32
+        +v_log_legacy_f32
+        +v_exp_legacy_f32
+        +v_permlane32_swap_b32
+        +v_permlane16_swap_b32
+        +v_cvt_f32_bf16
+VOP1_INST_LITERAL:
+        -v_readfirstlane_b32
+        +v_log_legacy_f32
+        +v_prng_b32
+        +v_cvt_f32_bf16
+        +v_exp_legacy_f32
+VOP1_VOP_DPP:
+        +v_exp_legacy_f32_dpp
+        +v_cvt_f32_bf16_dpp
+        +v_prng_b32_dpp
+        +v_log_legacy_f32_dpp
+VOP1_VOP_SDWA:
+        +v_exp_legacy_f32_sdwa
+        +v_prng_b32_sdwa
+        +v_log_legacy_f32_sdwa
+        +v_cvt_f32_bf16_sdwa
+ENC_VOP2:
+        +v_dot2c_f32_bf16
+VOP2_INST_LITERAL:
+        +v_dot2c_f32_bf16
+VOP2_VOP_DPP:
+        +v_dot2c_f32_bf16_dpp
+ENC_VOP3:
+        +v_cvt_scale_pk_f16_bf6
+        +v_cvt_scale_pk_bf6_f16
+        +v_cvt_scalef32_pk_bf16_bf8
+        +v_cvt_scale_pk_bf16_fp8
+        +v_cvt_scale_sr_pk_bf6_f32
+        +v_cvt_scale_sr_pk_bf6_f16
+        +v_cvt_scale_pk_f16_fp6
+        +v_cvt_scale_pk_fp6_bf16
+        +v_cvt_scalef32_sr_fp8_f32
+        +v_cvt_scale_pk_bf16_bf6
+        +v_cvt_scalef32_sr_pk_fp4_bf16
+        +v_cvt_scale_sr_fp8_f16
+        +v_cvt_pk_bf16_f32
+        +v_cvt_scalef32_pk32_f32_fp6
+        +v_cvt_scalef32_pk_bf8_f16
+        +v_minimum3_f32
+        +v_cvt_scale_pk_bf6_f32
+        +v_cvt_scalef32_pk32_bf6_bf16
+        +v_cvt_scalef32_pk_fp4_f32
+        +v_cvt_scalef32_pk32_bf16_fp6
+        +v_cvt_scale_pk_fp8_f16
+        +v_cvt_scale_pk_bf16_fp4
+        +v_cvt_scale_f32_bf8
+        +v_ashr_pk_u8_i32
+        +v_bitop3_b16
+        +v_cvt_scalef32_pk_bf8_bf16
+        +v_cvt_sr_f16_f32
+        +v_cvt_scale_pk_fp8_f32
+        +v_cvt_sr_bf16_f32
+        +v_cvt_scalef32_sr_fp8_f16
+        +v_cvt_scalef32_pk32_f32_bf6
+        +v_cvt_scale_sr_pk_fp4_f16
+        +v_log_legacy_f32
+        +v_cvt_scale_f16_fp8
+        +v_cvt_scalef32_pk_fp8_f16
+        +v_cvt_scalef32_sr_fp8_bf16
+        +v_cvt_scalef32_pk_fp4_f16
+        +v_cvt_scalef32_pk_f16_bf8
+        +v_cvt_scale_pk_f32_fp8
+        +v_cvt_scale_sr_bf8_bf16
+        +v_cvt_scale_pk_bf8_f32
+        +v_cvt_scale_pk_bf16_bf8
+        +v_cvt_scalef32_2xpk16_fp6_f32
+        +v_bitop3_b32
+        +v_cvt_scalef32_sr_pk32_fp6_bf16
+        +v_cvt_f32_bf16
+        +v_cvt_scalef32_pk_f16_fp4
+        +v_cvt_scalef32_pk32_bf6_f16
+        +v_cvt_scale_pk_f32_fp4
+        +v_cvt_scale_pk_fp8_bf16
+        +v_cvt_scale_f16_bf8
+        +v_exp_legacy_f32
+        +v_cvt_scalef32_pk_f16_fp8
+        +v_cvt_scale_pk_fp4_bf16
+        +v_cvt_scale_sr_pk_fp6_f32
+        +v_cvt_scalef32_sr_pk32_fp6_f16
+        +v_cvt_scalef32_pk_bf16_fp4
+        +v_dot2c_f32_bf16
+        +v_cvt_scalef32_f16_bf8
+        +v_cvt_scalef32_pk_f32_fp8
+        +v_cvt_scalef32_2xpk16_bf6_f32
+        +v_permlane32_swap_b32
+        +v_cvt_scalef32_sr_pk_fp4_f32
+        +v_cvt_scale_pk_bf6_bf16
+        +v_cvt_scale_pk_f16_bf8
+        +v_cvt_scale_pk_f32_bf8
+        +v_cvt_scalef32_pk32_f16_bf6
+        +v_cvt_scale_sr_pk_fp6_bf16
+        +v_cvt_scalef32_pk_bf16_fp8
+        +v_cvt_scalef32_pk_bf8_f32
+        +v_cvt_scale_sr_pk_fp6_f16
+        +v_cvt_scalef32_f16_fp8
+        +v_cvt_scale_pk_bf8_bf16
+        +v_cvt_scale_pk_fp4_f16
+        +v_cvt_scale_pk_fp4_f32
+        +v_cvt_scalef32_pk_fp8_f32
+        +v_cvt_scalef32_sr_bf8_bf16
+        +v_cvt_scalef32_sr_pk32_bf6_f32
+        +v_cvt_scale_pk_f16_fp8
+        +v_cvt_scalef32_pk_fp4_bf16
+        +v_cvt_scale_sr_pk_fp4_f32
+        +v_cvt_scale_sr_fp8_f32
+        +v_cvt_scale_pk_fp6_f16
+        +v_cvt_scalef32_pk32_fp6_f16
+        +v_cvt_scalef32_pk_f32_bf8
+        +v_cvt_scale_pk_bf16_fp6
+        +v_cvt_scalef32_sr_pk32_fp6_f32
+        +v_cvt_scale_pk_fp6_f32
+        +v_maximum3_f32
+        +v_cvt_scale_sr_pk_bf6_bf16
+        +v_cvt_scale_pk_f32_bf6
+        +v_cvt_scalef32_pk32_f16_fp6
+        +v_cvt_scale_sr_bf8_f16
+        +v_cvt_scalef32_f32_bf8
+        +v_cvt_scale_f32_fp8
+        +v_permlane16_swap_b32
+        +v_cvt_scalef32_sr_pk32_bf6_f16
+        +v_cvt_scalef32_sr_bf8_f16
+        +v_cvt_scalef32_sr_pk_fp4_f16
+        +v_cvt_scalef32_f32_fp8
+        +v_cvt_pk_f16_f32
+        +v_prng_b32
+        +v_cvt_scalef32_sr_bf8_f32
+        +v_cvt_scale_sr_fp8_bf16
+        +v_cvt_scalef32_pk_fp8_bf16
+        +v_cvt_scalef32_pk32_bf16_bf6
+        +v_cvt_scale_sr_bf8_f32
+        +v_cvt_scalef32_pk_f32_fp4
+        +v_cvt_scalef32_sr_pk32_bf6_bf16
+        +v_cvt_scalef32_pk32_fp6_bf16
+        +v_cvt_scale_pk_bf8_f16
+        +v_cvt_scale_pk_f32_fp6
+        +v_cvt_scale_sr_pk_fp4_bf16
+        +v_cvt_scale_pk_f16_fp4
+        +v_ashr_pk_i8_i32
+ENC_VOP3P:
+        +v_pk_minimum3_f16
+        +v_dot2_f32_bf16
+        +v_pk_maximum3_f16
+VOP3P_MFMA:
+        -v_mfma_f32_16x16x8xf32
+        -v_mfma_f32_16x16x8_xf32
+        -v_mfma_f32_32x32x4_xf32
+        -v_mfma_f32_32x32x4xf32
+        +v_smfmac_f32_32x32x32_f16
+        +v_smfmac_f32_16x16x64_bf16
+        +v_mfma_f32_16x16x32_f16
+        +v_mfma_f32_32x32x64_f8f6f4
+        +v_mfma_f32_32x32x16_f16
+        +v_mfma_f32_16x16x32_bf16
+        +v_smfmac_f32_16x16x128_fp8_fp8
+        +v_smfmac_f32_32x32x64_fp8_fp8
+        +v_smfmac_f32_32x32x64_fp8_bf8
+        +v_smfmac_f32_16x16x128_bf8_fp8
+        +v_mfma_f32_16x16x128_f8f6f4
+        +v_smfmac_f32_32x32x64_bf8_fp8
+        +v_mfma_f32_32x32x16_bf16
+        +v_mfma_i32_16x16x64_i8
+        +v_smfmac_f32_32x32x32_bf16
+        +v_smfmac_f32_16x16x64_f16
+        +v_smfmac_f32_16x16x128_bf8_bf8
+        +v_smfmac_i32_32x32x64_i8
+        +v_mfma_i32_32x32x32_i8
+        +v_smfmac_f32_32x32x64_bf8_bf8
+        +v_smfmac_f32_16x16x128_fp8_bf8
+        +v_smfmac_i32_16x16x128_i8

@@ -1,0 +1,8 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+ml_dtypes>=0.5.4
+numpy<2.3,>=1.23.5
+jupyter>=1.1.1
+ipykernel
+nbstripout

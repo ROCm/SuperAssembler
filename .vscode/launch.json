@@ -1,0 +1,205 @@
+// Copyright Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: MIT
+
+// A launch configuration that launches the extension inside a new window
+// Use IntelliSense to learn about possible attributes.
+// Hover to view descriptions of existing attributes.
+// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+{
+	"version": "0.2.0",
+	"inputs": [
+		{
+		"id": "pidToAttach",
+		"type": "promptString",
+		"description": "Enter the process PID to attach to"
+		}
+	],
+	"configurations": [
+		{
+			"name": "Python Debugger: Current File",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${file}",
+			"console": "integratedTerminal",
+			"justMyCode": false
+		},
+		{
+			"name": "Python Debugger: launch.py",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/launch.py",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "Python Debugger: debug.py",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/debug.py",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "Python Debugger: generate_samples.py",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/generate_samples.py",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "Python Debugger: generate_isa.py",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/generate_isa.py",
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "Python Debugger: kernel_tracker.py",
+			"type": "debugpy",
+			"request": "launch",
+			"program": "${workspaceFolder}/kernel_tracker.py",
+			"args": [
+				"--kernel-tag", "fmoe_fp8_4wv", // put your kernel-tag here
+				"--port", "8080"
+			],
+			"console": "integratedTerminal"
+		},
+		{
+			"name": "rocgdb: Attach to Python",
+			"type": "cppdbg",
+			"request": "attach",
+			"program": "/opt/venv/bin/python3",
+			"processId": "${input:pidToAttach}",
+			"MIMode": "gdb",
+			"miDebuggerPath": "/opt/rocm/bin/rocgdb",
+			"setupCommands": [
+				{
+					"description": "Source .gdbinit file",
+					"text": "source ${workspaceFolder}/.gdbinit"
+				},
+				{ 
+					"description": "Source rocgdb_utils.py",
+					"text": "source ${workspaceFolder}/.vscode/rocgdb_utils.py"
+				}
+			]
+		},
+		{
+			"name": "rocgdb: cmake",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${command:cmake.launchTargetPath}",
+			"args": [],
+			"stopAtEntry": false,
+			"cwd": "${fileDirname}",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"miDebuggerPath": "/opt/rocm/bin/rocgdb",
+			"setupCommands": [
+				{
+					"description": "Source .gdbinit file",
+					"text": "source ${workspaceFolder}/.gdbinit"
+				},
+				{ 
+					"description": "Source rocgdb_utils.py",
+					"text": "source ${workspaceFolder}/.vscode/rocgdb_utils.py"
+				}
+			]
+		},
+		{
+			"name": "rocgdb: cmake (rocjitsu)",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${command:cmake.launchTargetPath}",
+			"args": [],
+			"stopAtEntry": false,
+			"cwd": "${fileDirname}",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"pipeTransport": { // rocgdb in a mirage session
+				"pipeCwd": "${workspaceFolder}",
+				"pipeProgram": "/opt/rocm/bin/mirage",
+				"pipeArgs": ["run", "--profile", "mi350x", "--"],
+				"debuggerPath": "/opt/rocm/bin/rocgdb",
+				"quoteArgs": false
+			},
+			"setupCommands": [
+				{
+					"description": "Source .gdbinit file",
+					"text": "source ${workspaceFolder}/.gdbinit"
+				},
+				{ 
+					"description": "Source rocgdb_utils.py",
+					"text": "source ${workspaceFolder}/.vscode/rocgdb_utils.py"
+				}
+			]
+		},
+		{
+			"name": "rocgdb: debug.py (rocjitsu)",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "/opt/venv/bin/python3",
+			"args": ["${workspaceFolder}/debug.py"],
+			"stopAtEntry": false,
+			"cwd": "${fileDirname}",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"pipeTransport": { // rocgdb in a mirage session
+				"pipeCwd": "${workspaceFolder}",
+				"pipeProgram": "/opt/rocm/bin/mirage",
+				"pipeArgs": ["run", "--profile", "mi350x", "--"],
+				"debuggerPath": "/opt/rocm/bin/rocgdb",
+				"quoteArgs": false
+			},
+			"setupCommands": [
+				{
+					"description": "Source .gdbinit file",
+					"text": "source ${workspaceFolder}/.gdbinit"
+				},
+				{ 
+					"description": "Source rocgdb_utils.py",
+					"text": "source ${workspaceFolder}/.vscode/rocgdb_utils.py"
+				}
+			]
+		},
+		{
+			"name": "rocgdb: pytests (rocjitsu)",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "/opt/venv/bin/python3",
+			"args": ["-m", "pytest", "${workspaceFolder}/tests/", "-v"],
+			"stopAtEntry": false,
+			"cwd": "${workspaceFolder}/tests/",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"pipeTransport": { // rocgdb in a mirage session
+				"pipeCwd": "${workspaceFolder}",
+				"pipeProgram": "/opt/rocm/bin/mirage",
+				"pipeArgs": ["run", "--profile", "mi350x", "--"],
+				"debuggerPath": "/opt/rocm/bin/rocgdb",
+				"quoteArgs": false
+			},
+			"setupCommands": [
+				{
+					"description": "Source .gdbinit file",
+					"text": "source ${workspaceFolder}/.gdbinit"
+				},
+				{ 
+					"description": "Source rocgdb_utils.py",
+					"text": "source ${workspaceFolder}/.vscode/rocgdb_utils.py"
+				}
+			]
+		},
+	],
+	"compounds": [
+		{
+			"name": "Python + ROCgdb: Current File",
+			"configurations": ["Python Debugger: Current File", "rocgdb: Attach to Python"]
+		},
+		{
+			"name": "Python + ROCgdb: debug.py",
+			"configurations": ["Python Debugger: debug.py", "rocgdb: Attach to Python"]
+		}
+  	]
+}

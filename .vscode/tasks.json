@@ -1,0 +1,76 @@
+// Copyright Advanced Micro Devices, Inc.
+// SPDX-License-Identifier: MIT
+
+{
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // for the documentation about the tasks.json format
+  "version": "2.0.0",
+  "tasks": [
+      {
+      "label": "(rocjitsu) cmake",
+      "type": "shell",
+      "command": "/opt/rocm/bin/mirage",
+      "options": {
+        "cwd": "${workspaceFolder}/build"
+      },
+      "args": [
+        "--profile", "mi350x",
+        "--",
+        "${command:cmake.launchTargetPath}",
+        "all",
+      ]
+    },
+    {
+      "label": "(rocgdb) TUI",
+      "type": "shell",
+      "command": "/usr/bin/rocgdb",
+      "options": {
+        "cwd": "${workspaceFolder}/build"
+      },
+      "args": [
+        "${command:cmake.launchTargetPath}",
+        "-tui",
+      ]
+    },
+    {
+      "label": "Assemble .s",
+      "type": "shell",
+      "command": "/opt/rocm/llvm/bin/clang++",
+      "args": [
+        "-x",
+        "assembler",
+        "-target",
+        "amdgcn--amdhsa",
+        "--offload-arch=gfx950",
+        "${file}",
+        "-o",
+        "${file}.co"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build .cpp",
+      "type": "shell",
+      "command": "/opt/rocm/bin/hipcc",
+      "args": [
+        "--offload-arch=gfx950",
+        "-O0",
+        "-ggdb",
+        "${file}",
+        "-o",
+        "${file}.exe"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Launch LDS Tracker",
+      "type": "shell",
+      "command": "/opt/venv/bin/python3",
+      "args": [
+        "-m", "superasm.experimental.kernel_viewer_server",
+        "--kernel-tag", "my_superasm_kernel",
+        "--port", "8080"
+      ]
+    },
+  ]
+}

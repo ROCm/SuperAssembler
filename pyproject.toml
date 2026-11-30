@@ -1,0 +1,81 @@
+# Copyright Advanced Micro Devices, Inc.
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["hatchling>=1.24", "xmltodict>=1.0.2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rocm_superassembler"
+version = "0.0.5"
+readme = { file = "README.md", content-type = "text/markdown" }
+authors = [{ name = "Advanced Micro Devices, Inc." }]
+description = "Python AMDGPU ISA Macro Assembler"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+requires-python = ">=3.12"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+dependencies = [
+  "pyyaml>6.0.0"
+]
+
+[project.optional-dependencies]
+rtc = ["rocm-bindings-hip>10.0.0.0.1.1"]
+test = ["pytest", "pyelftools>=0.30"]
+dev = ["ruff<0.16.0", "pre-commit", "pyright>=1.1.414", "xmltodict>=1.0.2"]
+experimental = ["pytest", "nicegui", "plotly", "numpy<2.3,>=1.23.5"]
+samples = ["numpy<2.3,>=1.23.5", "ml_dtypes>=0.5.4", "jupyter>=1.1.1", "ipykernel", "nbstripout"]
+
+[project.urls]
+Homepage = "https://github.com/ROCm/superassembler"
+Issues = "https://github.com/ROCm/superassembler/issues"
+Repository = "https://github.com/ROCm/superassembler.git"
+
+[tool.ruff]
+line-length = 320
+exclude = ["superasm/gen/", ".venv"]
+include = [
+    "superasm/**/*.py",
+    "samples/**/*.py",
+    "samples/**/*.ipynb",
+    "tests/**/*.py",
+    "*.py",
+]
+
+[tool.ruff.lint]
+ignore = [
+    "F841",   # unused variable — many are intentional register aliases or side-effect-only calls
+    "F401",   # unused imports — too many false positives with import * and type hints
+    "F403",   # star imports — this project uses them intentionally
+    "F405",   # names from star imports — consequence of F403
+    "E711",   # == None / != None — fix separately to avoid subtle logic bugs
+    "E712",   # == False / == True — same reason
+    "E722",   # bare except — fix separately
+    "E741",   # ambiguous variable name — fix separately
+    "E402",   # module import not at top — some files do conditional imports intentionally
+    "F841",   # unused variable — many are intentional register aliases
+    "F811",   # redefinition of unused name — common in Jupyter notebooks across cells
+]
+
+[tool.pyright]
+include = ["superasm", "samples", "tests", "*.py"]
+exclude = ["superasm/gen", "**/node_modules", "**/__pycache__", "**/.*"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "basic"
+reportPrivateImportUsage = false
+
+[tool.hatch.build.targets.wheel]
+packages = ["superasm"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/isa",
+  "/internal",
+  "/doc",
+  "/.github",
+]
