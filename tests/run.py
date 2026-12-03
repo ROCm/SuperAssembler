@@ -24,6 +24,9 @@ ARCHES: dict[str, str] = {
 
 TESTS_DIR: str = os.path.dirname(os.path.realpath(__file__))
 
+# ROCm installation that has bin/mirage: ROCM_PATH, or /opt/rocm when ROCM_PATH is not set
+ROCM_PATH: str = os.environ.get("ROCM_PATH") or "/opt/rocm"
+
 def pytest_cmd(arch: str | None, select: str | None) -> list[str]:
     cmd: list[str] = [sys.executable, "-m", "pytest", TESTS_DIR, "--durations=25", "-v"]
     if select != None:
@@ -53,7 +56,7 @@ if __name__ == '__main__':
     arches: list[str] = list(ARCHES) if args.arch == "all" else [args.arch]
     failed: list[str] = []
     for arch in arches:
-        mirage: list[str] = ["/opt/rocm/bin/mirage", "run", "--profile", ARCHES[arch], "--"]
+        mirage: list[str] = [os.path.join(ROCM_PATH, "bin", "mirage"), "run", "--profile", ARCHES[arch], "--"]
         if run_pytest(mirage + pytest_cmd(arch, args.select)) != 0:
             failed.append(arch)
 

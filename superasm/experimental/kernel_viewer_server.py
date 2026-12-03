@@ -30,7 +30,6 @@ from its own data.
 
 import argparse
 import colorsys
-import os
 import re
 import shutil
 import subprocess
@@ -399,9 +398,8 @@ class KernelInfoComponent(Component):
                 ui.notify("VS Code CLI 'code' not found on PATH", type="warning")
                 return
             target: str = f"{self._source_file}:{self._source_line}"
-            # shell=True only on Windows, where 'code' resolves to code.cmd;
-            # on POSIX it would drop the arguments entirely
-            subprocess.Popen([exe, "--goto", target], shell=(os.name == "nt"))
+            # no shell: exe is a full path, on Windows the path of code.cmd
+            subprocess.Popen([exe, "--goto", target])
 
         with self.expansion:
             self.source_button = (

@@ -32,7 +32,7 @@ class AccessEndpoint:
 
     `ranges` are (start, size) pairs: bytes for Lds/Buffer, register indices
     for Reg. `identifier` is the buffer name/identifier or the register type ("v", "s",
-    "a", "ttmp"); Allocation name for LDS if present, otherwise unspecified.
+    "acc", "ttmp"); Allocation name for LDS if present, otherwise unspecified.
     """
 
     resource: Resource
@@ -132,7 +132,7 @@ class RegSpan:
 
 @dataclass(slots=True)
 class RegState:
-    reg_type: str = "" # s, v, a, ttmp
+    reg_type: str = "" # s, v, acc, ttmp
     max_regs: int = 0# 102, 256, 256, 16
     used: list[RegSpan] = field(default_factory=list)
     free: list[RegSpan] = field(default_factory=list)

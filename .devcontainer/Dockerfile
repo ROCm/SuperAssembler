@@ -14,20 +14,14 @@ SHELL ["/bin/bash", "-c"]
 ENV RELEASE_ID="20261123-45086323964"
 
 # Install basic development tools
-RUN apt-get update
-RUN apt-get install ca-certificates -y
-RUN apt-get install git -y
-RUN apt-get install cmake -y
-RUN apt-get install ninja-build -y
-RUN apt-get install python3 -y
-RUN apt-get install python3-venv -y
-RUN apt-get install python3-pip -y
+# openssh-client and less: git over ssh and the git pager. libpython3-dev: libpython for the Python scripting of rocgdb.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates git openssh-client less make cmake ninja-build python3 python3-venv python3-pip libpython3-dev
 
 # Install ROCm nightly
 RUN echo "deb [trusted=yes] https://nightly.repo.amd.com/rocm/core/packages/deb/${RELEASE_ID} stable main" | tee /etc/apt/sources.list.d/rocm-multiarch-nightly.list
-RUN apt-get update
-RUN apt-get install amdrocm-runtime amdrocm-runtime-dev amdrocm-emulation -y
-RUN apt-get install amdrocm-developer-tools -y
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    amdrocm-runtime amdrocm-runtime-dev amdrocm-emulation amdrocm-developer-tools
 RUN test -x /opt/rocm/bin/mirage
 RUN test -e /opt/rocm/lib/libamdhip64.so
 RUN test -e /opt/rocm/lib/librocjitsu_plugin_race.so

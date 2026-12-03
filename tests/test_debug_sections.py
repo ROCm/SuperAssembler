@@ -245,7 +245,8 @@ class TestSourceFileResolution:
         assert '.asciz "my_kernel.py"' in output
 
     def test_samples_module_not_skipped(self) -> None:
-        """Instructions from superasm.samples should NOT be filtered out.
+        """Instructions from a module that is not in the exclusion list should NOT be filtered out, also when its name starts with superasm.
+        The module name of this test is an example. The samples are in samples/, there is no package superasm.samples.
         Validated with llvm-dwarfdump: DW_AT_name ("simple_cdna3_test.py")
         """
         sample_dbg: DbgInfo = _make_dbginfo(

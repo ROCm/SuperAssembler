@@ -2324,11 +2324,6 @@ def VOP3_vdst32_89680f_ssrc_4db4a9_ssrc_57838b(instruction: str, context: Functi
     return vdst
 
 # VDST SRC0 SRC1 SRC2
-# TODO: REMOVE
-def impl_VOP3_vdst_src_src_src(instruction: str, context: Function, vdst: VOP_VDST32_89680f | VOP_VDST64_bdb32f, src0: VOP3_SRC32_d578c4 | VOP3_SRC64_f73668, src1: VOP3_SRC32_d578c4 | VOP3_SRC64_f73668, src2: VOP3_SRC32_d578c4| VOP3_SRC64_f73668, op_sel: OpSel | None, clamp: int | None, mul: int | None, div: int | None):
-    context.add_inst(instruction, to_opr(vdst), to_opr(src0), to_opr(src1), to_opr(src2), to_opsel_mod(op_sel=op_sel, check_cnt=4), to_clamp_mod(clamp), to_mul_mod(mul), to_div_mod(div))
-    return vdst
-
 # vdst:89680f, src0:d578c4, src1:d578c4, src2:d578c4 (15 Instructions) v_add3_u32 .. v_xad_u32
 # vdst:89680f, src0:d578c4, src1:d578c4:u32, src2:d578c4:u32 (1 Instructions) v_bfe_i32
 # vdst:89680f:b32, src0:d578c4:m, src1:d578c4:u32, src2:d578c4:u32 (1 Instructions) v_cvt_pk_u8_f32

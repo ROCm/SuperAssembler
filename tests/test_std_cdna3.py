@@ -139,7 +139,7 @@ class TestSAddU64U32:
         fn=lambda std, sdst, src0, src1: std.s_add_u64_u32(sdst, src0, src1))
 
 # ===========================================================================
-# s_sub_u64 (u64 + u64)
+# s_sub_u64 (u64 - u64)
 # ===========================================================================
 class TestSSubU64:
     @pytest.mark.parametrize("a", U64_VALUES)
@@ -153,7 +153,7 @@ class TestSSubU64:
         fn=lambda std, sdst, src0, src1: std.s_sub_u64(sdst, src0, src1))
 
 # ===========================================================================
-# s_sub_u64_u32 (u64 + u32)
+# s_sub_u64_u32 (u64 - u32)
 # ===========================================================================
 class TestSSubU64U32:
     @pytest.mark.parametrize("a", U64_VALUES)

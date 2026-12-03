@@ -198,7 +198,7 @@ class StdLib:
 
     type __VSRC64_HELPER_TYPE = Sequence[VReg] | Sequence[SReg] | FlatScratch | XNackMask | Vcc | Sequence[TtmpReg] | Exec
     def v_add_u64(self, vdst: Sequence[VReg], vsrc0: __VSRC64_HELPER_TYPE, vsrc1: __VSRC64_HELPER_TYPE, carry: _enc.VOP3_SDST64_718cc4 = Vcc()) -> Sequence[VReg]:
-        """Accumulate two 64bit values into sdst(u64) = src0(u64) + src1(u64)"""
+        """Accumulate two 64bit values into vdst(u64) = src0(u64) + src1(u64)"""
         assert_length(vdst, 2)
         assert_length(vsrc0, 2)
         assert_length(vsrc1, 2)
@@ -208,7 +208,7 @@ class StdLib:
         return vdst
 
     def v_add_u64_u32(self, vdst: Sequence[VReg], vsrc0: __VSRC64_HELPER_TYPE, vsrc1: _enc.VOP3_SRC32_d578c4, carry: _enc.VOP3_SDST64_718cc4 = Vcc()) -> Sequence[VReg]:
-        """Accumulate one 64bit and one 32bit value into vdst(u64) = vsrc0(u64) + vsrc1(u64)"""
+        """Accumulate one 64bit and one 32bit value into vdst(u64) = vsrc0(u64) + vsrc1(u32)"""
         assert_length(vdst, 2)
         assert_length(vsrc0, 2)
         I = CDNA3(self.ctx())
