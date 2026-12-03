@@ -1,7 +1,7 @@
 # Copyright Advanced Micro Devices, Inc.
 # SPDX-License-Identifier: MIT
 
-"""Tests for sc0/sc1 modifier emission on FLAT atomics (impl_FLAT_vdst_vaddr_vdata_saddr).
+"""Tests for sc0/sc1 modifier emission on FLAT atomics.
 
 Per the ISA spec for atomics:
   SC0: 0 = no pre-op return value, 1 = return pre-op memory value (selects vdst).

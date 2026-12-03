@@ -7,9 +7,6 @@ from .std.generic import align_up
 def cov3(sgpr_count: int, vgpr_count: int, accvgpr_count: int, ttmp_count: int, lds_size: int = 0, enable_tid: VGprWorkItemID = VGprWorkItemID.X, enable_bid: SGprWorkGroupID = SGprWorkGroupID.X) -> CodeObjectV3:
     vgpr_count_aligned: int = align_up(vgpr_count, align=4)
     next_free_vgpr: int =  align_up(vgpr_count_aligned + accvgpr_count, align=4)
-    # TODO: test .amdgcn.next_free_vgpr and next_free_vgpr are same as computed below
-    # .amdgcn.next_free_vgpr https://llvm.org/docs/AMDGPUUsage.html#amdgcn-next-free-vgpr
-    # .amdgcn.next_free_vgpr https://llvm.org/docs/AMDGPUUsage.html#amdgcn-next-free-sgpr
     co: CodeObjectV3 = {
         'amdhsa_kernel': {
             'amdhsa_next_free_sgpr': sgpr_count + ttmp_count, 

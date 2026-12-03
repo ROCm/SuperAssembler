@@ -11,6 +11,7 @@ ROCm Super Assembler is a AMDGPU ISA Macro Assembly Language for Python targetin
 * [CDNA4](isa/cdna4) [Machine Readable Specification](doc/machine_readable_spec/cdna4/README.md) [Instruction Syntax](https://github.com/ROCm/amdgpu-isa-spec) (gfx950: instructions by encoding, operands, modifiers)
 
 CDNA5 is coming soon, RDNA support is on the roadmap.
+ROCm Super Assembler is currently tested against ROCm 10.3 and this is the recommended minimum version supported currently.
 
 ![ROCm Super Assembler KernelTracker Demo](/doc/demo_short.gif)
 
@@ -195,7 +196,7 @@ To emit DWARF debug information, pass `dbg_options=DbgOptions.EmitDwarfDebugLine
 
 To debug both codegen AND kernel execution, use the `Python + ROCgdb: debug.py` VSCode launch configuration and enter the `pid` printed on the terminal to the `Enter the process PID to attach to` prompt. Wait for both *debugpy* and *ROCgdb* to attach to the python process. See [debug.py](/debug.py) for sample usage.
 
-### No Hardare? Launch and debug in rocjitsu
+### No Hardware? Launch and debug in rocjitsu
 
 `mirage` runs any launch script on an emulated GPU. `--profile mi350x` is gfx950, `mi300x` is gfx942. `--gdb` starts the script under ROCgdb in the same session.
 
@@ -551,7 +552,7 @@ See [AGENTS.md](AGENTS.md) section 19 for the other counters and the full tables
 
 ## ENV VARS:
 * `SUPERASM_ENFORCE_GPR_TUPLE_ALIGNMENT` boolean: assert all GPR pairs to be 64 bit aligned
-* `SUPERASM_VALIDATE_KERNEL_ARGUMENTS` boolean: assert that parameters passed to superasm.rtc.function roughly match the kernel metadata.
+* `SUPERASM_VALIDATE_KERNEL_ARGUMENTS` boolean: assert that parameters passed to `superasm.rtc.program.Function` roughly match the kernel metadata.
 * `SUPERASM_VALIDATE_LDS_ALLOCATED` boolean: assert that a kernel may not use `ds_, _lds_, lds=1` instructions / modifiers when `amdhsa_group_segment_fixed_size` is 0.
 * `SUPERASM_ALLOCATION_TRACKER_VALIDATE_ACCESS` KernelTracker events valiate addr[0] and addr[-1] against current allocations to detect static OoB.
 

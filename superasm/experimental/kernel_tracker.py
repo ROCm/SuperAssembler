@@ -1,7 +1,7 @@
 # Copyright Advanced Micro Devices, Inc.
 # SPDX-License-Identifier: MIT
 
-from __future__ import annotations # BuffeRef forward decl
+from __future__ import annotations
 import json
 import os
 import socket

@@ -1,7 +1,7 @@
 # Copyright Advanced Micro Devices, Inc.
 # SPDX-License-Identifier: MIT
 
-"""Shared fixtures for DWARF debug info tests."""
+"""Shared fixtures, the option --arch and the marker arch for all tests."""
 
 import pytest
 import os
@@ -40,7 +40,7 @@ _GFX_ARCH: str | None = _get_arch()
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     """pytest calls this once when it reads the command line. Adds the option --arch.
-    tests/run.py passes --arch for a named arch. The CI runs tests/run.py --rocjitsu <arch> once per arch of its matrix."""
+    tests/run.py passes --arch for a named arch."""
     parser.addoption("--arch", help="fail if the GPU is not this arch, e.g. gfx950")
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -54,7 +54,7 @@ def pytest_report_header(config: pytest.Config) -> str:
 def pytest_report_teststatus(report: pytest.TestReport, config: pytest.Config) -> tuple[str, str, str] | None:
     """pytest calls this for every report of a test (setup, call, teardown) and prints the returned word with -v. Returns (category, short letter, word).
     Adds the arch to the word of a test that ran: PASSED gfx950 or FAILED gfx950. None keeps the default of pytest, so a skipped test keeps its reason.
-    The category is the one of pytest, so the counts in the summary do not change. tests/run.py passes -v, so each test line in the log of a CI job has the arch."""
+    The category is the one of pytest, so the counts in the summary do not change. tests/run.py passes -v, so each test line in the log has the arch."""
     if report.when != "call" or _GFX_ARCH == None:
         return None
     if report.outcome == "passed":
@@ -65,7 +65,7 @@ def pytest_report_teststatus(report: pytest.TestReport, config: pytest.Config) -
 
 def pytest_sessionstart(session: pytest.Session) -> None:
     """pytest calls this once before it collects the tests. With --arch, pytest exits with code 1 if the GPU is not that arch.
-    Then tests/run.py and the CI job fail. Without --arch a missing GPU (e.g. rocjitsu is broken) skips all GPU tests and the run passes."""
+    Then tests/run.py fails. Without --arch a missing GPU (e.g. rocjitsu is broken) skips all GPU tests and the run passes."""
     arch: str | None = session.config.getoption("--arch")
     if arch != None and arch != _GFX_ARCH:
         pytest.exit(f"expected GPU {arch} but found {_GFX_ARCH}", returncode=1)

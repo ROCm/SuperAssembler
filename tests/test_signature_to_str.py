@@ -22,18 +22,18 @@ def scale_ret(file: KernelFile | None, func_name: str | None, n: int, label: str
 
 
 def test_signature_to_str_buildfunc() -> None:
-    key: str = signature_to_str(scale, None, "scale", 7, "row")
-    _assert_key(key, "scale_file_None_func_name_scale_n_7_label_row")
+    signature: str = signature_to_str(scale, None, "scale", 7, "row")
+    _assert_key(signature, "scale_file_None_func_name_scale_n_7_label_row")
 
 
 def test_signature_to_str_buildretfunc() -> None:
-    key: str = signature_to_str(scale_ret, None, "scale_ret", n=8, label="col")
-    _assert_key(key, "scale_ret_file_None_func_name_scale_ret_n_8_label_col")
+    signature: str = signature_to_str(scale_ret, None, "scale_ret", n=8, label="col")
+    _assert_key(signature, "scale_ret_file_None_func_name_scale_ret_n_8_label_col")
 
 
 def test_signature_to_str_buildretfunc_includes_defaults() -> None:
-    key: str = signature_to_str(scale_ret, None, "scale_ret", 8)
-    _assert_key(key, "scale_ret_file_None_func_name_scale_ret_n_8_label_tile")
+    signature: str = signature_to_str(scale_ret, None, "scale_ret", 8)
+    _assert_key(signature, "scale_ret_file_None_func_name_scale_ret_n_8_label_tile")
 
 
 @kernel()
@@ -47,31 +47,31 @@ def decorated_scale_ret(func: Function, n: int, label: str = "tile") -> str:
 
 
 def test_signature_to_str_decorated_kernel() -> None:
-    key: str = signature_to_str(decorated_scale, n=2, label="rowa")
-    _assert_key(key, "decorated_scale_n_2_label_rowa")
+    signature: str = signature_to_str(decorated_scale, n=2, label="rowa")
+    _assert_key(signature, "decorated_scale_n_2_label_rowa")
 
 
 def test_signature_to_str_decorated_kernel_positional() -> None:
-    key: str = signature_to_str(decorated_scale, 2, "rowa")
-    _assert_key(key, "decorated_scale_n_2_label_rowa")
+    signature: str = signature_to_str(decorated_scale, 2, "rowa")
+    _assert_key(signature, "decorated_scale_n_2_label_rowa")
 
 
 def test_signature_to_str_decorated_kernel_ret() -> None:
-    key: str = signature_to_str(decorated_scale_ret, 8)
-    _assert_key(key, "decorated_scale_ret_n_8_label_tile")
+    signature: str = signature_to_str(decorated_scale_ret, 8)
+    _assert_key(signature, "decorated_scale_ret_n_8_label_tile")
 
 
 def test_signature_to_str_lds_identity_arguments() -> None:
     def knl_lds_identity_1wave_exec(lds_size: int) -> None:
         return None
 
-    key: str = signature_to_str(knl_lds_identity_1wave_exec, 65536)
-    _assert_key(key, "knl_lds_identity_1wave_exec_lds_size_65536")
+    signature: str = signature_to_str(knl_lds_identity_1wave_exec, 65536)
+    _assert_key(signature, "knl_lds_identity_1wave_exec_lds_size_65536")
 
 
 def test_signature_to_str_skips_name_unless_function() -> None:
     def named(name: str, n: int) -> None:
         return None
 
-    key: str = signature_to_str(named, name="symbol", n=3)
-    _assert_key(key, "named_n_3")
+    signature: str = signature_to_str(named, name="symbol", n=3)
+    _assert_key(signature, "named_n_3")

@@ -1037,7 +1037,7 @@ After scalar stores, wait as required and call:
 std.scalar_writeback()
 ```
 
-This emits `s_dcache_wb` followed by `s_waitcnt(lgkmcnt(0))`. CDNA4 `StdLib` is this class plus `v_max_4rows` and `v_sum_4rows`.
+This emits `s_dcache_wb` followed by `s_waitcnt(lgkmcnt(0))`. CDNA4 `StdLib` is a subclass of this class.
 
 ---
 
@@ -1508,7 +1508,7 @@ A reconstructed full state has this shape:
   "lds": {
     "lds_size": 163840,
     "max_allocated": 16384,
-    "banks": 32,
+    "banks": 64,
     "used": [
       {
         "start": 0,
@@ -2405,7 +2405,7 @@ Use explicit type annotations for:
 
 On a machine, `all` runs once on the GPU that is present. A named arch is passed to pytest as `--arch`, and the run fails if the GPU is a different arch. Without `--arch`, a missing GPU skips the GPU tests. General unit tests must still pass with no GPU. Section 20 describes the `arch` marker.
 
-`--rocjitsu` runs `/opt/rocm/bin/mirage run --profile <profile> --` around pytest.
+`--rocjitsu` runs `mirage run --profile <profile> --` around pytest. It takes `mirage` from `$ROCM_PATH/bin`, or from `/opt/rocm/bin` when `ROCM_PATH` is not set.
 
 Lint and type checking stay `ruff check .` and `pyright`, or `make lint` and `make type-check`. The files those commands check come from `[tool.ruff] include` and `[tool.pyright] include` in `pyproject.toml`. Generated code under `superasm/gen/` is excluded.
 
@@ -2805,7 +2805,7 @@ Read the state at the line of the peak, or at the line of the failed allocation:
 | `lds.max_allocated` is above the sum of `lds.used` in every state | 1 |
 | An address register is live from the first state to the last one, and few instructions use it | 2 |
 | Two names have the same kind of data, one for this step and one for the next step | 3 |
-| One of `regs["v"]` and `regs["a"]` is full, the other one has free ranges | 4 |
+| One of `regs["v"]` and `regs["acc"]` is full, the other one has free ranges | 4 |
 | The free ranges of `regs["v"]` have the registers of the request, but no range is large enough | 5 |
 | The same for `lds.free` | 6 |
 | A name is live and this phase does not use it, but a later phase does. `lds.free` has room | 7 |
